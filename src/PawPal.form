@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns="http://www.intellij.com/uidesigner/form/" version="1" bind-to-class="PawPal">
+  <grid id="27dc6" binding="glavni" layout-manager="BorderLayout" hgap="0" vgap="0">
+    <constraints>
+      <xy x="19" y="20" width="913" height="526"/>
+    </constraints>
+    <properties/>
+    <border type="none"/>
+    <children>
+      <grid id="1da70" binding="meni" layout-manager="BorderLayout" hgap="0" vgap="0">
+        <constraints border-constraint="West"/>
+        <properties>
+          <enabled value="true"/>
+          <preferredSize width="220" height="0"/>
+        </properties>
+        <border type="none"/>
+        <children>
+          <component id="1c6ad" class="javax.swing.JLabel" binding="pawPal_naziv">
+            <constraints border-constraint="North"/>
+            <properties>
+              <autoscrolls value="false"/>
+              <text value="PawPal"/>
+            </properties>
+          </component>
+        </children>
+      </grid>
+      <grid id="193b4" binding="sadrzaj" layout-manager="BorderLayout" hgap="0" vgap="0">
+        <constraints border-constraint="Center"/>
+        <properties/>
+        <border type="none"/>
+        <children>
+          <grid id="65542" binding="forma" layout-manager="GridLayoutManager" row-count="1" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
+            <margin top="0" left="0" bottom="0" right="0"/>
+            <constraints border-constraint="North"/>
+            <properties/>
+            <border type="none"/>
+            <children/>
+          </grid>
+          <grid id="b49e" binding="panelzabatn" layout-manager="GridLayoutManager" row-count="1" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
+            <margin top="0" left="0" bottom="0" right="0"/>
+            <constraints border-constraint="South"/>
+            <properties>
+              <minimumSize width="-1" height="70"/>
+              <preferredSize width="160" height="70"/>
+            </properties>
+            <border type="none"/>
+            <children>
+              <component id="3eab6" class="javax.swing.JButton" binding="unesiPsaButton" default-binding="true">
+                <constraints>
+                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="4" fill="2" indent="0" use-parent-layout="false">
+                    <minimum-size width="160" height="70"/>
+                    <preferred-size width="200" height="80"/>
+                  </grid>
+                </constraints>
+                <properties>
+                  <text value="Unesi psa"/>
+                </properties>
+              </component>
+            </children>
+          </grid>
+          <scrollpane id="274b5" binding="skrol">
+            <constraints border-constraint="Center"/>
+            <properties/>
+            <border type="none"/>
+            <children>
+              <component id="11ab4" class="javax.swing.JTable" binding="tabela">
+                <constraints/>
+                <properties/>
+              </component>
+            </children>
+          </scrollpane>
+        </children>
+      </grid>
+    </children>
+  </grid>
+</form>
