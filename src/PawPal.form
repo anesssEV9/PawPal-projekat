@@ -44,6 +44,12 @@
             </properties>
             <border type="none"/>
             <children>
+              <component id="bb978" class="javax.swing.JButton" binding="eksportButton">
+                <constraints/>
+                <properties>
+                  <text value="Export"/>
+                </properties>
+              </component>
               <component id="3e3f" class="javax.swing.JButton" binding="udomiPsaButton" default-binding="true">
                 <constraints/>
                 <properties>

@@ -2,7 +2,9 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.FileWriter;
 import javax.swing.table.DefaultTableCellRenderer;
+import java.io.IOException;
 
 public class PawPal {
     private JPanel glavni;
@@ -17,6 +19,7 @@ public class PawPal {
     private JButton azurirajButton;
     private JButton obrisiButton;
     private JButton udomiPsaButton;
+    private JButton eksportButton;
 
     private Baza baza;
     private DefaultTableModel model;
@@ -40,6 +43,7 @@ public class PawPal {
     public void dodajPsa(Pas pas){
         try{
             baza.dodaj(pas);
+            Dnevnik.upisi("UPIS: dodan pas "+pas.getIme()+" (ID "+pas.getId()+")");
             refresh();
         } catch (Exception ex){
             JOptionPane.showMessageDialog(glavni, "Greska pri spremanju: "+ex.getMessage());
@@ -49,6 +53,7 @@ public class PawPal {
     public void azurirajPsa(Pas pas){
         try {
             baza.edit(pas);
+            Dnevnik.upisi("AZURIRANJE: izmjenjen pas "+pas.getIme()+" (ID "+pas.getId()+")");
             refresh();
         } catch (Exception ex){
             JOptionPane.showMessageDialog(glavni, "Greska pri azuriranju: "+ex.getMessage());
@@ -71,6 +76,7 @@ public class PawPal {
     public void obisiPsa(Pas pas){
         try {
             baza.obrisi(pas.getId());
+            Dnevnik.upisi("BRISANJE: izbrisan pas "+pas.getIme()+" (ID "+pas.getId()+")");
             refresh();
         } catch (Exception ex){
             JOptionPane.showMessageDialog(glavni, "Greska pri brisanju: "+ex.getMessage());
@@ -80,9 +86,26 @@ public class PawPal {
     public void udomiPsa(Pas pas){
         try {
             baza.udomi(pas.getId());
+            Dnevnik.upisi("UDOMI: udomljen pas "+pas.getIme()+" (ID "+pas.getId()+")");
             refresh();
         } catch (Exception ex){
             JOptionPane.showMessageDialog(glavni, "Greska pri udomljavanju: "+ex.getMessage());
+        }
+    }
+    //EKSPORT
+    public void eksport(){
+        try (FileWriter fajl=new FileWriter("izvjestaj.txt")){
+            fajl.write("Ukupno pasa: "+baza.ukupno()+"\n");
+            fajl.write("U sklonistu: "+baza.brojStatus("U sklonistu")+"\n");
+            fajl.write("Udomljeni: "+baza.brojStatus("Udomljen")+"\n");
+            fajl.write("Na lijecenju: "+baza.brojStatus("Na lijecenju")+"\n");
+            fajl.write("\nPo velicini:\n");
+            fajl.write("Mali: "+baza.brojVelicina("Mali")+"\n");
+            fajl.write("Srednji: "+baza.brojVelicina("Srednji")+"\n");
+            fajl.write("Veliki: "+baza.brojVelicina("Veliki")+"\n");
+            JOptionPane.showMessageDialog(glavni,"Izvjestaj uspjesno spremljen!");
+        } catch (IOException ex){
+            JOptionPane.showMessageDialog(glavni,"Greska pri eksportu: "+ex.getMessage());
         }
     }
 
@@ -156,6 +179,7 @@ public class PawPal {
                 dijalog.setVisible(true);
             }
         });
+        //OBRISI BUTTON
         obrisiButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -171,6 +195,7 @@ public class PawPal {
                 }
             }
         });
+        //UDOMI PSA BUTTON
         udomiPsaButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -190,6 +215,13 @@ public class PawPal {
                     udomiPsa(cuko);
                 }
 
+            }
+        });
+        //EKSPORT BUTTON
+        eksportButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                eksport();
             }
         });
     }
