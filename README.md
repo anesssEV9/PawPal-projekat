@@ -1,6 +1,6 @@
 PawPal Kartoteka
 
-Ovo je moj projekat za predmet Programiranje u Javi. Aplikacija je evidencija pasa u skloništu. Podaci se čuvaju u MongoDB bazi pa ne nestaju kad se program zatvori.
+Ovo je moj projekat za predmet Programiranje u Javi. Aplikacija je evidencija pasa u sklonistu. Podaci se cuvaju u MongoDB bazi pa ne nestaju kad se program zatvori.
 
 Sta je potrebno da radi
 
