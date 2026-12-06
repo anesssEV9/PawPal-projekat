@@ -10,6 +10,8 @@ public class Main {
             frame.setSize(1000,700);
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
+            frame.setTitle("PawPal Kartoteka");
+            frame.setMinimumSize(new java.awt.Dimension(800, 500));
         });
     }
 }

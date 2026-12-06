@@ -112,11 +112,30 @@ public class PawPal {
 
     //KLASA
     public PawPal() {
+        //IZGLED NASLOVA
+        pawPal_naziv.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 50));
+        pawPal_naziv.setBorder(BorderFactory.createEmptyBorder(20, 10, 10, 10));
+        //RAZMAK IZMEDJU BUTTONA I ISTA VELICINA BUTTONA
+        panelzabatn.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        JButton[] dugmad = {unesiPsaButton, azurirajButton, udomiPsaButton, obrisiButton, eksportButton};
+        for (JButton d : dugmad) {
+            d.setPreferredSize(new java.awt.Dimension(130, 40));
+            d.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+        }
+        for (JButton d : dugmad) {
+            d.setBackground(new java.awt.Color(41, 98, 168));
+            d.setForeground(java.awt.Color.WHITE);
+            d.setFocusPainted(false);
+            d.setOpaque(true);
+            d.setBorderPainted(false);
+        }
+
     //DEFINJSANJE MODELA
         model=new DefaultTableModel(
                 new String[]{"ID","Ime","Dob","Pasmina","Velicina","Status"},0);
         tabela.setModel(model);
-
+    //UREDJIVANJE TABELE
         tabela.setRowHeight(28);
         tabela.setFont(new java.awt.Font("Segoe UI",java.awt.Font.PLAIN,14));
         tabela.getTableHeader().setFont(new java.awt.Font("Segoe UI",java.awt.Font.BOLD,14));
@@ -130,11 +149,41 @@ public class PawPal {
 
         tabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        DefaultTableCellRenderer centar=new DefaultTableCellRenderer();
+        DefaultTableCellRenderer centar = new DefaultTableCellRenderer();
         centar.setHorizontalAlignment(SwingConstants.CENTER);
-        for (int i=0;i<tabela.getColumnCount();i++) {
+        for (int i = 0; i < tabela.getColumnCount() - 1; i++) {
             tabela.getColumnModel().getColumn(i).setCellRenderer(centar);
         }
+
+        tabela.getColumnModel().getColumn(5).setCellRenderer(new DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(JTable t, Object v,
+                                                                    boolean sel, boolean foc, int red, int kol) {
+                java.awt.Component c = super.getTableCellRendererComponent(t, v, sel, foc, red, kol);
+                setHorizontalAlignment(SwingConstants.CENTER);
+                if (!sel) {
+                    String s = String.valueOf(v);
+                    if (s.equals("Udomljen")) c.setForeground(new java.awt.Color(0, 140, 60));
+                    else if (s.startsWith("Na lij")) c.setForeground(new java.awt.Color(210, 120, 0));
+                    else c.setForeground(java.awt.Color.BLACK);
+                }
+                return c;
+            }
+        });
+        tabela.getTableHeader().setBackground(new java.awt.Color(24, 38, 66));
+        tabela.getTableHeader().setForeground(java.awt.Color.WHITE);
+        tabela.setSelectionBackground(new java.awt.Color(41, 98, 168));
+        tabela.setSelectionForeground(java.awt.Color.WHITE);
+    //SIDE PANEL IZGLED
+        java.awt.Color tamnoPlava = new java.awt.Color(24, 38, 66);   // #182642
+
+        meni.setBackground(tamnoPlava);
+        meni.setOpaque(true);
+
+        pawPal_naziv.setForeground(java.awt.Color.WHITE);
+    //DONJI PANEL IZLGED
+        panelzabatn.setBackground(new java.awt.Color(236, 240, 247));   // svijetlo plavo-siva
+        sadrzaj.setBackground(new java.awt.Color(236, 240, 247));
 
     //SPAJANJE I PUNJENJE BAZE
 
@@ -222,6 +271,13 @@ public class PawPal {
             @Override
             public void actionPerformed(ActionEvent e) {
                 eksport();
+            }
+        });
+        //MAUS LISNER ZA TABELU
+        tabela.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (e.getClickCount() == 2) azurirajButton.doClick();
             }
         });
     }
