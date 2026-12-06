@@ -48,12 +48,24 @@ public class unosForma {
                     return;
                 }
                 //SAMI UNOS PSA
-                Pas pas=new Pas(
-                        unosIme.getText().trim(), dob,
-                        unosPasmina.getText().trim(),
-                        (String) unosStatus.getSelectedItem(),
-                        (String) unosVelicina.getSelectedItem()
-                );
+                //AKO SE KREIRA NOVI
+                Pas pas;
+                if (uredi==null){
+                    pas=new Pas(
+                            unosIme.getText().trim(),dob,unosPasmina.getText().trim(),
+                            (String) unosStatus.getSelectedItem(),
+                            (String) unosVelicina.getSelectedItem()
+                    );
+                }
+                //AKO SE IZMJENJUJE
+                else {
+                    pas=new Pas(
+                            uredi.getId(),
+                            unosIme.getText().trim(),dob,unosPasmina.getText().trim(),
+                            (String) unosStatus.getSelectedItem(),
+                            (String) unosVelicina.getSelectedItem()
+                    );
+                }
                 //AKO JE SVE ISPRAVO SEJVA PSA
                 if (sejv!=null){
                     sejv.accept(pas);
@@ -83,6 +95,16 @@ public class unosForma {
         unosStatus.addItem("U sklonistu");
         unosStatus.addItem("Udomljen");
         unosStatus.addItem("Na lijecenju");
+    }
+    private Pas uredi;
+
+    public void ucitaj(Pas pas){
+        uredi=pas;
+        unosIme.setText(pas.getIme());
+        unosDob.setText(String.valueOf(pas.getDob()));
+        unosPasmina.setText(pas.getPasmina());
+        unosVelicina.setSelectedItem(pas.getVelicina());
+        unosStatus.setSelectedItem(pas.getStatus());
     }
 
 }
