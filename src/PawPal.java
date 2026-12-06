@@ -204,7 +204,7 @@ public class PawPal {
                 JDialog dijalog = new JDialog(
                         (JFrame) SwingUtilities.getWindowAncestor(unesiPsaButton),"Unos psa",true);
                 dijalog.setContentPane(unos.getUnosPanel());
-                dijalog.setSize(600,450);
+                dijalog.setSize(450,450);
                 dijalog.setLocationRelativeTo(unesiPsaButton);
                 dijalog.setVisible(true);
             }
@@ -223,7 +223,7 @@ public class PawPal {
                 JDialog dijalog=new JDialog(
                         (JFrame) SwingUtilities.getWindowAncestor(azurirajButton),"Azuriraj psa",true);
                 dijalog.setContentPane(unos.getUnosPanel());
-                dijalog.setSize(600,450);
+                dijalog.setSize(450,450);
                 dijalog.setLocationRelativeTo(azurirajButton);
                 dijalog.setVisible(true);
             }

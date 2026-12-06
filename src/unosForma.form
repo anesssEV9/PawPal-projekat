@@ -11,7 +11,7 @@
       <component id="8b19b" class="javax.swing.JLabel" binding="imeLabel">
         <constraints>
           <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="1" hsize-policy="1" anchor="0" fill="0" indent="0" use-parent-layout="false">
-            <preferred-size width="221" height="17"/>
+            <preferred-size width="90" height="-1"/>
           </grid>
         </constraints>
         <properties>
@@ -24,14 +24,14 @@
       </component>
       <component id="80b5d" class="javax.swing.JTextField" binding="unosIme">
         <constraints>
-          <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="6" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+          <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="7" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties/>
       </component>
       <component id="15807" class="javax.swing.JLabel" binding="dobLabel">
         <constraints>
           <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="1" hsize-policy="1" anchor="0" fill="0" indent="0" use-parent-layout="false">
-            <preferred-size width="221" height="17"/>
+            <preferred-size width="90" height="-1"/>
           </grid>
         </constraints>
         <properties>
@@ -43,7 +43,7 @@
       <component id="a6217" class="javax.swing.JLabel" binding="pasminaLabel">
         <constraints>
           <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="1" hsize-policy="1" anchor="0" fill="0" indent="0" use-parent-layout="false">
-            <preferred-size width="221" height="17"/>
+            <preferred-size width="90" height="-1"/>
           </grid>
         </constraints>
         <properties>
@@ -54,7 +54,7 @@
       <component id="d8a87" class="javax.swing.JLabel" binding="velicinaLabel">
         <constraints>
           <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="1" hsize-policy="1" anchor="0" fill="0" indent="0" use-parent-layout="false">
-            <preferred-size width="221" height="17"/>
+            <preferred-size width="90" height="-1"/>
           </grid>
         </constraints>
         <properties>
@@ -66,7 +66,7 @@
       <component id="37b98" class="javax.swing.JLabel" binding="statusLabel">
         <constraints>
           <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="1" hsize-policy="1" anchor="0" fill="0" indent="0" use-parent-layout="false">
-            <preferred-size width="221" height="17"/>
+            <preferred-size width="90" height="-1"/>
           </grid>
         </constraints>
         <properties>
@@ -77,25 +77,25 @@
       </component>
       <component id="8da67" class="javax.swing.JTextField" binding="unosDob">
         <constraints>
-          <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="6" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+          <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="7" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties/>
       </component>
       <component id="24f31" class="javax.swing.JTextField" binding="unosPasmina">
         <constraints>
-          <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="6" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+          <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="7" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties/>
       </component>
       <component id="7baeb" class="javax.swing.JComboBox" binding="unosVelicina">
         <constraints>
-          <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="6" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+          <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="7" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties/>
       </component>
       <component id="b8ba9" class="javax.swing.JComboBox" binding="unosStatus">
         <constraints>
-          <grid row="4" column="1" row-span="1" col-span="1" vsize-policy="6" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+          <grid row="4" column="1" row-span="1" col-span="1" vsize-policy="7" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
         </constraints>
         <properties/>
       </component>
